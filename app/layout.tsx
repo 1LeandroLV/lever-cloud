@@ -12,11 +12,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "LeverCloud",
   description:
-    "Modern websites, web applications and digital solutions for businesses.",
+    "Professionella hemsidor, bokningssystem, adminpaneler och digitala lösningar för företag.",
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -24,10 +25,16 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="sv"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col"
+      >
+        {children}
+      </body>
     </html>
   );
 }
