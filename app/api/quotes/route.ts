@@ -16,6 +16,7 @@ export async function POST(req: Request) {
     const supabaseAdmin = createClient(supabaseUrl, secretKey);
 
     const body = await req.json();
+    console.log("QUOTE BODY:", body);
 
     const {
       bookingRequestId,
